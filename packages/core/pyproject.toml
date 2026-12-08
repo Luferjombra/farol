@@ -1,0 +1,20 @@
+[project]
+name = "farol-core"
+version = "0.1.0"
+description = "Farol core: API, job ingestion and task queue"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic-settings>=2.4",
+    "psycopg[binary,pool]>=3.2",
+    "httpx>=0.27",
+    "procrastinate>=3.12",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/farol"]

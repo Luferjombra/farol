@@ -1,26 +1,26 @@
+# One web service runs the API and the queue worker (RUN_WORKER=true).
+# The free plan sleeps after 15 idle minutes (about 1 minute to wake); use
+# "starter" while you are applying to jobs so live demos answer at once.
 services:
   - type: web
     name: farol-api
     runtime: python
-    buildCommand: pip install uv && uv sync --frozen --no-dev
-    startCommand: uv run uvicorn farol.api:app --host 0.0.0.0 --port $PORT
+    plan: free
+    buildCommand: pip install uv && uv sync --frozen --no-dev --package farol-core
+    startCommand: uv run --no-sync uvicorn farol.api.app:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      - key: RUN_WORKER
+        value: "true"
       - key: DATABASE_URL
         sync: false
-      - key: REDIS_URL
+      - key: WORKER_DATABASE_URL
         sync: false
-      - key: CORS_ORIGINS
-        sync: false
-  - type: worker
-    name: farol-worker
-    runtime: python
-    buildCommand: pip install uv && uv sync --frozen --no-dev
-    startCommand: uv run arq farol.worker.WorkerSettings
-    envVars:
-      - key: DATABASE_URL
-        sync: false
-      - key: REDIS_URL
+      - key: API_KEYS
         sync: false
       - key: GREENHOUSE_BOARDS
+        sync: false
+      - key: CORS_ORIGINS
         sync: false

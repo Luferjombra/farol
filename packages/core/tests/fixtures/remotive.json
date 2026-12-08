@@ -1,0 +1,26 @@
+{
+  "job-count": 2,
+  "jobs": [
+    {
+      "id": 2001234,
+      "url": "https://remotive.com/remote-jobs/software-dev/ai-engineer-2001234",
+      "title": "  Senior AI Engineer ",
+      "company_name": "Acme Labs",
+      "category": "Software Development",
+      "job_type": "full_time",
+      "publication_date": "2026-12-01T10:15:00",
+      "candidate_required_location": "Worldwide",
+      "salary": "",
+      "description": "<p>Build <strong>LLM</strong> features.</p><ul><li>Python</li><li>RAG &amp; evals</li></ul>"
+    },
+    {
+      "id": 2001300,
+      "url": "https://remotive.com/remote-jobs/software-dev/ml-platform-2001300",
+      "title": "ML Platform Engineer",
+      "company_name": "Beta Corp",
+      "publication_date": null,
+      "candidate_required_location": "",
+      "description": null
+    }
+  ]
+}
