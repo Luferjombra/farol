@@ -1,6 +1,6 @@
-# One web service runs the API and the queue worker (RUN_WORKER=true).
-# The free plan sleeps after 15 idle minutes (about 1 minute to wake); use
-# "starter" while you are applying to jobs so live demos answer at once.
+# One web service runs the API. On the free plan the instance sleeps after 15 idle
+# minutes, so scheduled collection runs in GitHub Actions (collect.yml) instead.
+# On a paid plan ("starter"), set RUN_WORKER=true to run the queue worker in-process.
 services:
   - type: web
     name: farol-api
@@ -13,14 +13,12 @@ services:
       - key: PYTHON_VERSION
         value: "3.12"
       - key: RUN_WORKER
-        value: "true"
+        value: "false"
       - key: DATABASE_URL
         sync: false
       - key: WORKER_DATABASE_URL
         sync: false
       - key: API_KEYS
-        sync: false
-      - key: GREENHOUSE_BOARDS
         sync: false
       - key: CORS_ORIGINS
         sync: false

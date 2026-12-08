@@ -60,9 +60,10 @@ Integration tests drop and rebuild the `public` schema of the database you point
 
 ## Deploy
 
-1. Create a Supabase project, then `supabase link` and `supabase db push`.
-2. Create the Render service from `render.yaml`. Set `DATABASE_URL` to the **transaction pooler** (port 6543) and `WORKER_DATABASE_URL` to the **session pooler** (port 5432).
-3. Set `API_KEYS` and give one key to the portfolio.
+1. **Supabase:** create a project and add its *Session pooler* connection string as the repository secret `SUPABASE_DB_URL`. Run the `db-migrate` workflow (it also runs on every push that changes `supabase/migrations`).
+2. **Collection:** the `collect-jobs` workflow runs twice a day. Optionally set the repository variable `GREENHOUSE_BOARDS` (e.g. `gitlab,vercel`).
+3. **Render:** create a Blueprint from this repository (`render.yaml`). Set `DATABASE_URL` to the *Transaction pooler* string (port 6543), `API_KEYS` to a long random value and `CORS_ORIGINS` to the portfolio URL.
+4. Give the same API key to the portfolio (`FAROL_API_KEY` on Vercel).
 
 ## Data sources
 

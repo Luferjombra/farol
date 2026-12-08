@@ -1,0 +1,23 @@
+name: collect-jobs
+# Collects jobs twice a day (06:00 and 18:00 in São Paulo), free, even while the
+# Render free instance sleeps. Also keeps the free Supabase project from pausing.
+# Secrets: SUPABASE_DB_URL (session pooler). Variables (optional): GREENHOUSE_BOARDS.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 9,21 * * *"
+
+concurrency: collect-jobs
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --no-dev --package farol-core
+      - name: Collect
+        run: uv run --no-sync python -m farol.collect_now
+        env:
+          DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
+          GREENHOUSE_BOARDS: ${{ vars.GREENHOUSE_BOARDS }}
