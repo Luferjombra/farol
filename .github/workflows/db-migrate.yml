@@ -25,4 +25,4 @@ jobs:
           SUPABASE_DB_USER: postgres.zznedxznvbfuyelerqit
           SUPABASE_DB_HOST: aws-1-us-west-2.pooler.supabase.com
       - name: Push migrations
-        run: supabase db push --db-url "$DB_URL" --include-all
+        run: supabase db push --remote="$DB_URL" --include-all --yes
