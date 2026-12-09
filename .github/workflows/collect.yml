@@ -20,6 +20,9 @@ jobs:
         run: python3 .github/scripts/normalize_db_url.py
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          # Not secret: Supabase session pooler for project zznedxznvbfuyelerqit
+          SUPABASE_DB_USER: postgres.zznedxznvbfuyelerqit
+          SUPABASE_DB_HOST: aws-1-us-west-2.pooler.supabase.com
       - name: Collect
         run: DATABASE_URL="$DB_URL" uv run --no-sync python -m farol.collect_now
         env:

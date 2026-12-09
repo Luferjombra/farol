@@ -1,4 +1,4 @@
-"""Read SUPABASE_DB_URL, percent-encode the password, export DB_URL to the job.
+"""Read SUPABASE_DB_URL (a full URL, or just the password), percent-encode the password, export DB_URL to the job.
 
 Passwords with characters such as @ # / ? % break a connection string unless
 encoded. Diagnostics never print the secret itself.
@@ -13,6 +13,13 @@ raw = os.environ.get("SUPABASE_DB_URL", "").strip()
 problems = []
 if not raw:
     sys.exit("SUPABASE_DB_URL is empty or missing")
+if "://" not in raw and "@" not in raw and os.environ.get("SUPABASE_DB_HOST"):
+    # The secret holds only the password: build the session pooler URL around it.
+    print("secret holds a bare password; building the URL from SUPABASE_DB_USER and SUPABASE_DB_HOST")
+    raw = (
+        f"postgresql://{os.environ['SUPABASE_DB_USER']}:{quote(raw, safe='')}"
+        f"@{os.environ['SUPABASE_DB_HOST']}:5432/postgres"
+    )
 if "[" in raw or "]" in raw:
     problems.append("contains [ or ]: was the [YOUR-PASSWORD] placeholder left in?")
 if any(c.isspace() for c in raw):
