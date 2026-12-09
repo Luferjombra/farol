@@ -21,7 +21,13 @@ if any(c.isspace() for c in raw):
 # Split on the LAST @ so an @ inside the password does not break parsing.
 m = re.match(r"^(postgres(?:ql)?)://([^:/@]+):(.*)@([^@/]+?)(?::(\d+))?/([^?\s]+)(\?.*)?$", raw)
 if not m:
-    problems.append("does not look like postgresql://USER:PASSWORD@HOST:PORT/DATABASE")
+    print(
+        f"shape: length={len(raw)} lines={len(raw.splitlines())} "
+        f"starts_with_postgres={raw.startswith(('postgres://', 'postgresql://'))} "
+        f"at_signs={raw.count('@')} colons={raw.count(':')} slashes={raw.count('/')} "
+        f"has_pooler_host={'pooler.supabase.com' in raw} has_placeholder={'SUA-SENHA' in raw or 'YOUR-' in raw}"
+    )
+    problems.append("does not look like a Postgres URL (scheme, user, password, host, port, database)")
     sys.exit("SUPABASE_DB_URL problems: " + "; ".join(problems))
 
 scheme, user, password, host, port, db, query = m.groups()
