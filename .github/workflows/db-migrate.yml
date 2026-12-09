@@ -17,7 +17,9 @@ jobs:
       - uses: supabase/setup-cli@v1
         with:
           version: latest
-      - name: Push migrations
-        run: supabase db push --db-url "$SUPABASE_DB_URL" --include-all
+      - name: Check and encode the connection string
+        run: python3 .github/scripts/normalize_db_url.py
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      - name: Push migrations
+        run: supabase db push --db-url "$DB_URL" --include-all
